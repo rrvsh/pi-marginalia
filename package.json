@@ -48,12 +48,12 @@
     }
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "0.84.2",
-    "@earendil-works/pi-tui": "0.84.2",
-    "@types/node": "^22.0.0",
-    "tsx": "^4.19.0",
-    "typebox": "^1.3.17",
-    "typescript": "^5.0.0"
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@earendil-works/pi-tui": "^1.10.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typebox": "^1.4.9",
+    "typescript": "^7.0.2"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -62,5 +62,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "minimatch": "11.0.13"
   }
 }
