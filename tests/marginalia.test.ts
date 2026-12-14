@@ -483,10 +483,10 @@ test("submits unchanged component feedback and refuses stale content", async () 
 
 test("loads relative UTF-8 source and rejects binary data", async () => {
   const directory = await mkdtemp(join(tmpdir(), "pi-marginalia-"));
-  await writeFile(join(directory, "source.nix"), "one\ntwo\n", "utf8");
-  const source = await loadSource("source.nix", directory);
+  await writeFile(join(directory, "source.txt"), "one\ntwo\n", "utf8");
+  const source = await loadSource("source.txt", directory);
   assert.equal(source.lines[1], "two");
-  assert.equal(source.absolutePath, join(directory, "source.nix"));
+  assert.equal(source.absolutePath, join(directory, "source.txt"));
 
   await writeFile(join(directory, "binary.bin"), Buffer.from([0, 1, 2, 3]));
   await assert.rejects(() => loadSource("binary.bin", directory), /binary/);
